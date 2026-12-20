@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Consulenza PC su misura</title>
+  <style>
+    :root { --blu: #1f3864; --acc: #2e75b6; --bg: #f5f7fa; }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; overflow: hidden; }
+    body { font-family: Arial, sans-serif; background: var(--bg); color: var(--blu); }
+
+    .top { position: fixed; top: 16px; left: 16px; z-index: 20; }
+    .logo { font-weight: bold; font-size: 1.1em; margin-bottom: 8px; }
+    .burger { width: 44px; height: 44px; background: var(--blu); border: 0; border-radius: 6px; cursor: pointer; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 5px; padding: 0; }
+    .burger span { display: block; width: 22px; height: 3px; background: #fff; border-radius: 2px; }
+    .menu { display: none; margin-top: 8px; background: #fff; border-radius: 8px; box-shadow: 0 6px 18px rgba(0,0,0,.2); min-width: 220px; overflow: hidden; }
+    .menu.open { display: block; }
+    .menu button { display: block; width: 100%; text-align: left; padding: 14px 20px; background: #fff; border: 0; border-bottom: 1px solid #eee; font-size: 1em; font-weight: bold; color: var(--blu); cursor: pointer; }
+    .menu button:hover { background: var(--bg); }
+
+    /* Landing: una schermata, non scorribile */
+    .landing { height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 20px; }
+    .eyebrow { text-transform: uppercase; letter-spacing: 2px; font-size: .85em; color: var(--acc); font-weight: bold; margin: 0 0 12px; }
+    h1 { font-size: 2.6em; line-height: 1.15; margin: 0 0 16px; max-width: 760px; }
+    .testo { font-size: 1.2em; max-width: 640px; line-height: 1.6; margin: 0 0 28px; }
+    .btn { display: inline-block; padding: 16px 32px; background: var(--acc); color: #fff; border: 0; border-radius: 8px; font-weight: bold; font-size: 1.1em; cursor: pointer; text-decoration: none; box-shadow: 0 4px 12px rgba(46,117,182,.35); }
+    .btn:hover { background: var(--blu); }
+    .punti { margin-top: 22px; font-size: .95em; color: #555; }
+
+    /* Pagine del menu: scorrono solo al loro interno */
+    .vista { display: none; position: fixed; inset: 0; background: var(--bg); overflow-y: auto; padding: 90px 24px 40px; }
+    .vista.attiva { display: block; }
+    .vista-contenuto { max-width: 900px; margin: 0 auto; }
+    .indietro { position: fixed; top: 16px; right: 16px; z-index: 25; background: var(--blu); color: #fff; border: 0; border-radius: 6px; padding: 10px 16px; cursor: pointer; font-weight: bold; }
+    h2 { font-size: 1.9em; border-bottom: 3px solid var(--acc); display: inline-block; padding-bottom: 4px; margin-top: 0; }
+    .card { background: #fff; padding: 20px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,.08); margin-bottom: 14px; }
+    .calc label { display: block; padding: 10px 0; font-size: 1.05em; cursor: pointer; }
+    .calc input { margin-right: 10px; transform: scale(1.2); }
+    .totale { font-size: 1.6em; font-weight: bold; margin-top: 16px; border-top: 2px solid var(--bg); padding-top: 12px; }
+    .pagamenti { margin-top: 24px; }
+    ul { padding-left: 20px; }
+    li { margin-bottom: 6px; }
+  </style>
+</head>
+<body>
+
+<div class="top">
+  <div class="logo">Consulenza PC</div>
+  <button class="burger" id="burger" aria-label="Apri menu"><span></span><span></span><span></span></button>
+  <div class="menu" id="menu">
+    <button data-vista="cosa">Cosa facciamo</button>
+    <button data-vista="chi">Chi siamo</button>
+    <button data-vista="assemblaggio">Assemblaggio</button>
+    <button data-vista="prezzi">Prezzi e pagamenti</button>
+  </div>
+</div>
+
+<div class="landing" id="home">
+  <p class="eyebrow">Consulenza telefonica</p>
+  <h1>Il PC giusto per te, senza spendere un euro in più</h1>
+  <p class="testo">Hai budget, hai voglia di giocare o di lavorare bene, ma non sai quali componenti scegliere? In una telefonata di 30 minuti ti aiutiamo a costruire il PC giusto per le tue esigenze, senza buttare soldi in pezzi che non ti servono davvero. Vuoi che ci pensi anche al montaggio? Te lo assembliamo noi, pronto a partire, e ci adattiamo a quello di cui hai bisogno, dal primo giorno all'ultimo.</p>
+  <a class="btn" href="https://calendly.com/davide-magri-ai/consulenze" target="_blank" rel="noopener">Prenota la consulenza</a>
+  <p class="punti">Se dobbiamo spostare l'appuntamento, ti arriva una mail con il nuovo orario. In alternativa, la prenotazione viene annullata e puoi rifarla quando vuoi.</p>
+</div>
+
+<div class="vista" id="v-cosa">
+  <button class="indietro" data-home>Home</button>
+  <div class="vista-contenuto">
+    <h2>Cosa facciamo</h2>
+    <div class="card"><strong>Consulenza telefonica</strong><br>Una telefonata di 30 minuti in cui analizziamo budget, utilizzo e obiettivi, e ti diciamo esattamente quali componenti scegliere, senza giri di parole e senza spendere nulla di superfluo.</div>
+    <div class="card"><strong>Build su misura</strong><br>Che tu voglia giocare in 4K, montare video senza che il computer si blocchi o lavorare in tranquillità, costruiamo un PC pensato apposta per te, non un modello uguale a tutti gli altri.</div>
+    <div class="card"><strong>Assemblaggio</strong><br>Non hai voglia o tempo di smanettare con viti e cavi? Ci pensiamo noi a montare tutto con cura, cable management compreso, e ti consegniamo un PC pronto a partire.</div>
+  </div>
+</div>
+
+<div class="vista" id="v-chi">
+  <button class="indietro" data-home>Home</button>
+  <div class="vista-contenuto">
+    <h2>Chi siamo</h2>
+    <p>Siamo una piccola attività che fa consulenze telefoniche per le build dei PC e monta anche i computer completi. Non ti vendiamo configurazioni gonfiate né componenti inutili: ascoltiamo quello che ti serve davvero, poi costruiamo intorno alle tue esigenze, con la cura di chi questo lavoro lo fa per passione prima ancora che per mestiere.</p>
+  </div>
+</div>
+
+<div class="vista" id="v-assemblaggio">
+  <button class="indietro" data-home>Home</button>
+  <div class="vista-contenuto">
+    <h2>Assemblaggio</h2>
+    <p>I componenti li compri tu. Poi decidi tu come farlo montare:</p>
+    <ul>
+      <li>Lo vuoi montato? Te lo assemblo io.</li>
+      <li>Vuoi montarlo da solo? Ti guido in consulenza.</li>
+      <li>Preferisci un altro tecnico? Nessun problema.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="vista" id="v-prezzi">
+  <button class="indietro" data-home>Home</button>
+  <div class="vista-contenuto">
+    <h2>Prezzi e pagamenti</h2>
+    <p>Spunta quello che ti serve e vedi il totale.</p>
+    <div class="card calc">
+      <label><input type="checkbox" class="voce" data-prezzo="30"> Consulenza telefonica &mdash; 30 &euro;</label>
+      <label><input type="checkbox" class="voce" data-prezzo="45"> Assemblaggio PC &mdash; 45 &euro;</label>
+      <div class="totale">Totale: <span id="totale">0</span> &euro;</div>
+    </div>
+    <div class="pagamenti">
+      <h3>Come paghi</h3>
+      <ul>
+        <li>Bonifico istantaneo</li>
+        <li>PayPal</li>
+      </ul>
+      <p>Ti mando i dettagli per il pagamento via SMS o WhatsApp.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  const burger = document.getElementById('burger');
+  const menu = document.getElementById('menu');
+  burger.addEventListener('click', () => menu.classList.toggle('open'));
+
+  function mostra(nome) {
+    document.querySelectorAll('.vista').forEach(v => v.classList.remove('attiva'));
+    if (nome) document.getElementById('v-' + nome).classList.add('attiva');
+    menu.classList.remove('open');
+  }
+
+  document.querySelectorAll('[data-vista]').forEach(el =>
+    el.addEventListener('click', () => mostra(el.dataset.vista)));
+  document.querySelectorAll('[data-home]').forEach(el =>
+    el.addEventListener('click', () => mostra(null)));
+
+  const voci = document.querySelectorAll('.voce');
+  const totale = document.getElementById('totale');
+  voci.forEach(v => v.addEventListener('change', () => {
+    let somma = 0;
+    voci.forEach(x => { if (x.checked) somma += Number(x.dataset.prezzo); });
+    totale.textContent = somma;
+  }));
+</script>
+
+</body>
+</html>
